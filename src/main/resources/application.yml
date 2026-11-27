@@ -15,6 +15,12 @@ spring:
         connect-timeout: 2s
         read-timeout: 2s
 
+springdoc:
+  open-api:
+    info:
+      title: Aviation API
+      version: v1
+
 logging:
   level:
     com.sporty.aviation: DEBUG

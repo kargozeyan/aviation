@@ -50,14 +50,17 @@ the application still works but prints errors while trying to ship logs.
 
 ## Assumptions
 
-- An ICAO code is exactly 4 letters or digits. Lookups are case-insensitive: codes are upper-cased before
-  calling the provider and before caching.
+- ICAO codes are assumed to be exactly 4 alphanumeric characters (letters or digits); anything else is
+  rejected with a 400. Lookups are case-insensitive: codes are upper-cased before calling the provider and
+  before caching.
 - aviationweather.gov is the only data source. It can return more than one airport for a query, so only an
   exact ICAO match counts; an empty response (HTTP 204) means the airport doesn't exist.
 - Airport data changes rarely, so serving data up to 24 hours old is acceptable.
 - Fields are passed through as the provider returns them; elevation is in metres. The provider's `state`
   is exposed as `region`, since it isn't a US state outside the US.
 - aviationweather.gov is a free public API, so the service limits itself to 100 calls per minute to it.
+  The limit is per instance: N running instances can make up to N × 100 calls a minute. A shared limit
+  across instances would need a Redis-backed rate limiter.
 - The monitoring stack is for local use: Grafana allows anonymous admin access and nothing is
   authenticated.
 

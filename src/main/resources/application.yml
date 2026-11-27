@@ -1,3 +1,12 @@
 spring:
   application:
     name: aviation
+  threads:
+    virtual:
+      enabled: true
+  http:
+    serviceclient:
+      aviation-weather:
+        base-url: https://aviationweather.gov/api
+        connect-timeout: 2s
+        read-timeout: 2s

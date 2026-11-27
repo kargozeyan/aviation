@@ -61,7 +61,6 @@ class AviationWeatherFetcher {
     }
 
     private Optional<AviationWeatherAirport> unavailable(String icao, Throwable cause) {
-        // A 4xx other than 429 means our request was wrong, not that the provider is down: let it surface as a 500
         if (cause instanceof HttpClientErrorException e && !(e instanceof HttpClientErrorException.TooManyRequests)) {
             log.error("AviationWeather rejected the request for airport {}: {}", icao, e.getStatusCode());
             throw e;

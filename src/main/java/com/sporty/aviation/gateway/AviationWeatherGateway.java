@@ -1,10 +1,12 @@
 package com.sporty.aviation.gateway;
 
 import com.sporty.aviation.client.AviationWeatherClient;
+import com.sporty.aviation.config.CacheConfig;
 import com.sporty.aviation.model.Airport;
 import com.sporty.aviation.model.AviationWeatherAirport;
 import java.util.List;
 import java.util.Optional;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Component;
 import org.springframework.util.CollectionUtils;
 
@@ -18,6 +20,7 @@ public class AviationWeatherGateway implements AirportGateway {
     }
 
     @Override
+    @Cacheable(cacheNames = CacheConfig.AVIATION_WEATHER_AIRPORTS)
     public Optional<Airport> findByIcao(String icao) {
         List<AviationWeatherAirport> response = aviationWeatherClient.fetchAirports(icao);
 

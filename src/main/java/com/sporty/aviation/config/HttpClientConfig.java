@@ -1,6 +1,6 @@
 package com.sporty.aviation.config;
 
-import com.sporty.aviation.client.AviationWeatherClient;
+import com.sporty.aviation.provider.aviationweather.AviationWeatherClient;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.service.registry.ImportHttpServices;
 

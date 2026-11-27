@@ -1,4 +1,4 @@
-package com.sporty.aviation.model;
+package com.sporty.aviation.provider.aviationweather;
 
 public record AviationWeatherAirport(
         String icaoId,

@@ -1,4 +1,4 @@
-package com.sporty.aviation.gateway;
+package com.sporty.aviation.provider;
 
 import com.sporty.aviation.model.Airport;
 import java.util.Optional;

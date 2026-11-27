@@ -16,8 +16,6 @@ import org.springframework.data.redis.serializer.RedisSerializationContext;
 @EnableCaching
 public class CacheConfig implements CachingConfigurer {
 
-    public static final String AVIATION_WEATHER_AIRPORTS = "aviation-weather-airports";
-
     @Bean
     public RedisCacheConfiguration cacheConfiguration() {
         return RedisCacheConfiguration.defaultCacheConfig()

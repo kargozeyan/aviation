@@ -1,8 +1,8 @@
 package com.sporty.aviation.service;
 
 import com.sporty.aviation.exception.AirportNotFoundException;
-import com.sporty.aviation.gateway.AirportGateway;
 import com.sporty.aviation.model.Airport;
+import com.sporty.aviation.provider.AirportGateway;
 import java.util.Locale;
 import org.springframework.stereotype.Service;
 

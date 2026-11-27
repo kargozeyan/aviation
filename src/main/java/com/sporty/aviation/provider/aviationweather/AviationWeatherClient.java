@@ -1,6 +1,5 @@
-package com.sporty.aviation.client;
+package com.sporty.aviation.provider.aviationweather;
 
-import com.sporty.aviation.model.AviationWeatherAirport;
 import java.util.List;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.service.annotation.GetExchange;

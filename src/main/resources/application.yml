@@ -11,6 +11,15 @@ spring:
         connect-timeout: 2s
         read-timeout: 2s
 
+management:
+  otlp:
+    metrics:
+      export:
+        enabled: false
+  tracing:
+    sampling:
+      probability: 1.0
+
 resilience4j:
   retry:
     instances:

@@ -18,7 +18,6 @@ import com.github.tomakehurst.wiremock.matching.RequestPatternBuilder;
 import io.github.resilience4j.circuitbreaker.CircuitBreaker;
 import io.github.resilience4j.circuitbreaker.CircuitBreakerRegistry;
 import io.github.resilience4j.ratelimiter.RateLimiter;
-import io.github.resilience4j.ratelimiter.RateLimiterConfig;
 import io.github.resilience4j.ratelimiter.RateLimiterRegistry;
 import io.github.resilience4j.spring6.circuitbreaker.configure.CircuitBreakerAspect;
 import io.github.resilience4j.spring6.ratelimiter.configure.RateLimiterAspect;
@@ -35,11 +34,6 @@ class AirportControllerIT extends AbstractIT {
 
     private static final String PROVIDER_PATH = "/data/airport";
     private static final String CACHE_KEY_PREFIX = "aviation-weather-airports::";
-    private static final RateLimiterConfig ONE_CALL_PER_HOUR = RateLimiterConfig.custom()
-            .limitForPeriod(1)
-            .limitRefreshPeriod(Duration.ofHours(1))
-            .timeoutDuration(Duration.ZERO)
-            .build();
     private static final String KJFK_JSON = """
             [{"icaoId": "KJFK", "iataId": "JFK", "name": "NEW YORK/JOHN F KENNEDY INTL", "state": "NY",
               "country": "US", "lat": 40.6399, "lon": -73.7787, "elev": 4}]
@@ -272,17 +266,22 @@ class AirportControllerIT extends AbstractIT {
     }
 
     @Test
-    void shouldReturnServiceUnavailableWithoutCallingProviderWhenRateLimitIsExceeded() {
+    void shouldReturnServiceUnavailableImmediatelyWhenRateLimitIsExceeded() {
         // given
         stubProvider("KJFK", okJson(KJFK_JSON));
         RateLimiter configured = rateLimiterRegistry.rateLimiter("aviationWeather");
-        RateLimiter exhausted = RateLimiter.of("aviationWeather", ONE_CALL_PER_HOUR);
+        RateLimiter exhausted = RateLimiter.of("aviationWeather", configured.getRateLimiterConfig());
         exhausted.drainPermissions();
         rateLimiterRegistry.replace("aviationWeather", exhausted);
 
         try {
-            // when / then
+            // when
+            long start = System.nanoTime();
             client.get().uri("/v1/airports/KJFK").exchange().expectStatus().isEqualTo(HttpStatus.SERVICE_UNAVAILABLE);
+            Duration elapsed = Duration.ofNanos(System.nanoTime() - start);
+
+            // then
+            assertThat(elapsed).isLessThan(Duration.ofSeconds(1));
             AVIATION_WEATHER.verify(0, providerRequest("KJFK"));
         } finally {
             rateLimiterRegistry.replace("aviationWeather", configured);

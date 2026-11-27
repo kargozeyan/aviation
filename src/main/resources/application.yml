@@ -77,3 +77,4 @@ resilience4j:
       aviationWeather:
         limit-for-period: 100
         limit-refresh-period: 1m
+        timeout-duration: 0

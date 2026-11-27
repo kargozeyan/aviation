@@ -4,6 +4,10 @@ spring:
   threads:
     virtual:
       enabled: true
+  cache:
+    cache-names: aviation-weather-airports
+    redis:
+      enable-statistics: true
   http:
     serviceclient:
       aviation-weather:
@@ -12,6 +16,13 @@ spring:
         read-timeout: 2s
 
 management:
+  endpoints:
+    web:
+      exposure:
+        include: health, prometheus
+  endpoint:
+    health:
+      show-components: always
   otlp:
     metrics:
       export:

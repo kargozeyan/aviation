@@ -29,6 +29,7 @@ dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-opentelemetry'
     implementation 'io.micrometer:micrometer-registry-prometheus'
     implementation 'io.github.resilience4j:resilience4j-spring-boot4:2.4.0'
+    implementation 'com.github.loki4j:loki-logback-appender:2.1.0'
 }
 
 spotless {
